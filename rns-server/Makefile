@@ -4,6 +4,12 @@ rns-node:
 messenger-node: rns-node
 	docker image build -t messenger-node -f docker/messenger_node.df .
 
+install:
+	pip install -r requirements.txt
+	cd rns-ui && npm run build && cd ..
+
+
+
 clean-db:
 	rm -f tests/db/*.db
 	touch tests/db/gordon.db

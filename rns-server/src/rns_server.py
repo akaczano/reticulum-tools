@@ -10,27 +10,25 @@ import time
 import datetime
 
 import RNS
-import constants
 from tables import Message, Contact
-
+from config import Config
 
 class Server:
-    def __init__(self, rns, database: Engine):        
+    def __init__(self, config: Config, rns, database: Engine):        
+        self.config = config
         self.reticulum = rns
         self.database = database
         self.identity = self.__load_identity()
-        self.name = os.getenv("USERNAME")
-        if not self.name:
-            self.name = RNS.prettyhexrep(self.identity.full_hash())
-        print("Running messages app for user:  " + self.name)
+
+        print("Running messages app for user:  " + self.config.name)
 
         # Setup destination
         self.destination = RNS.Destination(
             self.identity,
             RNS.Destination.IN,
             RNS.Destination.SINGLE,
-            constants.APP_NAME,
-            *constants.ASPECTS
+            self.config.app_name,
+            *self.config.aspects
         )
         # Setup packet handler 
         self.destination.set_proof_strategy(RNS.Destination.PROVE_ALL)
@@ -39,25 +37,18 @@ class Server:
         # Setup announce handler        
         self.announce_lock = Lock()
         self.processed_announces = set()
-        self.aspect_filter = constants.APP_NAME + "." + ".".join(constants.ASPECTS)        
+        self.aspect_filter = self.config.app_name + "." + ".".join(self.config.aspects)        
         RNS.Transport.register_announce_handler(self)
 
-
-    def start_announcing(self):
-        self.stop_signal = Event()
-        self.announce_loop = Thread(target = self.run)
-        self.announce_loop.start()        
-
-    def stop_announcing(self):
-        self.stop_signal.set()
+    
 
 
     def __load_identity(self) -> RNS.Identity:
-        if os.path.exists(constants.IDENTITY_PATH):        
-            return RNS.Identity.from_file(constants.IDENTITY_PATH)
+        if os.path.exists(self.config.identity_path):        
+            return RNS.Identity.from_file(self.config.identity_path)
         else:
             server_identity = RNS.Identity()
-            RNS.Identity.to_file(server_identity, constants.IDENTITY_PATH)
+            RNS.Identity.to_file(server_identity, self.config.identity_path)
             return server_identity
         
     def status(self):
@@ -66,13 +57,8 @@ class Server:
             "name": self.name
         }
 
-
-
-    def run(self):
-        while not self.stop_signal.is_set():
-            self.destination.announce(("name:" + self.name).encode())
-            time.sleep(5)
-    
+    def announce(self):
+        self.destination.announce(("name:" + self.config.name).encode())
 
     def process_packet(self, message: dict, status, packet_hash, rtt=None):
         print("Packet processed", packet_hash)

@@ -5,6 +5,7 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - USERNAME=Gordon
+      - IDENTITY_PATH=./id/.messenger_identity
     volumes:
       - ./configs/gordon:/root/.reticulum   
       - ./db/gordon.db:/opt/app/rns-messenger.db
@@ -20,6 +21,7 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - USERNAME=Todd
+      - IDENTITY_PATH=./id/.messenger_identity
     volumes:
       - ./configs/todd:/root/.reticulum
       - ./db/todd.db:/opt/app/rns-messenger.db
@@ -33,7 +35,7 @@ services:
     image: rns-node
     container_name: transport
     environment:
-      - PYTHONUNBUFFERED=1
+      - PYTHONUNBUFFERED=1      
     volumes:
       - ./configs/transport:/root/.reticulum      
     networks:
@@ -45,6 +47,7 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - USERNAME=Roger
+      - IDENTITY_PATH=./id/.messenger_identity
     volumes:
       - ./configs/roger:/root/.reticulum
       - ./db/roger.db:/opt/app/rns-messenger.db
