@@ -1,11 +1,12 @@
 .header {
   width: 100%;
-  min-height: 8vh;
+  height: 8vh;
   background-color: #576569;
   padding: 15px;
 }
 
-.header h2 {
+.header h2 {  
+  font-size: 4vh;
   color: white;
 }
 
@@ -21,6 +22,17 @@
   background-color: #576569;
 }
 
+.info {
+  position: absolute;
+  bottom: 20px;
+  width: 20%;
+  padding: 10px;
+  color: white;
+}
+
+.info input {  
+  margin-bottom: 5px;
+}
 
 .divider.vertical {
   width: 0.8vh;

@@ -1,8 +1,7 @@
 import './App.css';
 import { useState } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-import { Button, Row, Col, ListGroup, Stack } from 'react-bootstrap' 
+import { Stack } from 'react-bootstrap' 
 import { GrConnect, GrMailOption } from "react-icons/gr";
 import { SlPeople } from "react-icons/sl";
 import { GiPathDistance } from "react-icons/gi";
@@ -13,6 +12,7 @@ import Messages from './components/Messages';
 import Contacts from './components/Contacts';
 
 import './App.css';
+import Info from './components/Info';
 
 const tabs = [
   { description: "Interfaces", icon: <GrConnect />, component: <Interfaces /> },
@@ -22,8 +22,7 @@ const tabs = [
 ];
 
 
-function App() {
-  const queryClient = new QueryClient();
+function App() {  
   const [tab, setTab] = useState(0);
 
   const currentTab = tabs[tab];
@@ -42,6 +41,8 @@ function App() {
                 {t.description}
               </p>
             )})}
+            <hr />
+            <Info />
           </div>
           <div className="divider vertical"></div>
           <div className="content">

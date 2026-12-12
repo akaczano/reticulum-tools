@@ -15,3 +15,7 @@ export const fetchPaths = async () => {
     return result.data;
 }
 
+export const sendAnnounce = async () => {
+    const result = await client.post('/announce');
+    return result.data;
+}

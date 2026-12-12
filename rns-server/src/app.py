@@ -66,9 +66,8 @@ async def send():
     data = request.get_json()
     
     validate_message(data)
-
-    timeout = data["timeout"] if "timeout" in data else constants.DEFAULT_TIMEOUT    
-    result = await server.send_message(data["hash"], data["message"], timeout)
+ 
+    result = await server.send_message(data["hash"], data["message"], data["timeout"] if "timeout" in data else None)
     return jsonify(result)    
 
 @app.route('/submit', methods=['POST'])
@@ -77,9 +76,8 @@ def submit():
     data = request.get_json()
 
     validate_message(data)
-    
-    timeout = data["timeout"] if "timeout" in data else constants.DEFAULT_TIMEOUT    
-    message = server.do_send(data["hash"], data["message"], timeout)
+        
+    message = server.do_send(data["hash"], data["message"], data["timeout"] if "timeout" in data else None)
     return jsonify(message)
 
 @app.route('/contacts', methods=['GET'])
@@ -117,8 +115,6 @@ def messages():
                 "snr": msg.snr
             })
     return jsonify(results)
-
-
 
 if __name__ == '__main__':
     global server

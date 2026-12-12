@@ -54,7 +54,7 @@ class Server:
     def status(self):
         return {
             "hash": RNS.prettyhexrep(self.destination.hash)[1:-1],
-            "name": self.name
+            "name": self.config.name
         }
 
     def announce(self):
@@ -171,8 +171,8 @@ class Server:
             server_identity,
             RNS.Destination.OUT,
             RNS.Destination.SINGLE,
-            constants.APP_NAME,
-            *constants.ASPECTS
+            self.config.app_name,
+            *self.config.aspects
         )
         payload = json.dumps(message)        
         

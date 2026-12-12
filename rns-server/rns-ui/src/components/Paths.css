@@ -1,0 +1,4 @@
+.paths-table {
+    overflow-y: scroll;
+    max-height: 75vh;
+}

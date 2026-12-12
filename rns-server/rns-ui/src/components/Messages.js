@@ -18,7 +18,7 @@ function Messages() {
     const statusQuery = useQuery({ queryKey: ['status'], queryFn: fetchStatus })
     const contactsQuery = useQuery({ queryKey: ['contacts'], queryFn: fetchContacts });
 
-    const query = useQuery({ queryKey: ["messages"], queryFn: fetchMessages });
+    const query = useQuery({ queryKey: ["messages"], queryFn: fetchMessages, refetchInterval: 800 });
     const sendMutation = useMutation({
         mutationFn: sendMessage,
         onSuccess: () => {            
