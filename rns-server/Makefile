@@ -6,7 +6,7 @@ messenger-node: rns-node
 
 install:
 	pip install -r requirements.txt
-	cd rns-ui && npm run build && cd ..
+	cd rns-ui && npm install && npm run build && cd ..
 
 
 
