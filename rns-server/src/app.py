@@ -4,7 +4,7 @@ from flask_cors import CORS
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 import tables
-import constants
+from config import Config
 from rns_server import Server
 
 app = Flask(__name__)
@@ -54,15 +54,20 @@ def paths():
     table = reticulum.get_path_table()    
     return jsonify(cleanup_bytes(table))
 
+@app.route('/announce', methods=['POST'])
+def announce():
+    global server
+    server.announce()
+    return jsonify({"status": "Announcement sent."})
+
 @app.route('/send', methods=['POST'])
 async def send():
     global server
     data = request.get_json()
     
     validate_message(data)
-
-    timeout = data["timeout"] if "timeout" in data else constants.DEFAULT_TIMEOUT    
-    result = await server.send_message(data["hash"], data["message"], timeout)
+ 
+    result = await server.send_message(data["hash"], data["message"], data["timeout"] if "timeout" in data else None)
     return jsonify(result)    
 
 @app.route('/submit', methods=['POST'])
@@ -71,9 +76,8 @@ def submit():
     data = request.get_json()
 
     validate_message(data)
-    
-    timeout = data["timeout"] if "timeout" in data else constants.DEFAULT_TIMEOUT    
-    message = server.do_send(data["hash"], data["message"], timeout)
+        
+    message = server.do_send(data["hash"], data["message"], data["timeout"] if "timeout" in data else None)
     return jsonify(message)
 
 @app.route('/contacts', methods=['GET'])
@@ -112,15 +116,14 @@ def messages():
             })
     return jsonify(results)
 
-
-
 if __name__ == '__main__':
     global server
     global engine 
     global reticulum
     reticulum = RNS.Reticulum()
-    engine = create_engine("sqlite:///" + constants.DATABASE_PATH)
-    server = Server(reticulum, engine)
-    tables.Base.metadata.create_all(engine)    
-    server.start_announcing()
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    config: Config = Config()
+    engine = create_engine("sqlite:///" + config.database_path)
+    server = Server(config, reticulum, engine)    
+    tables.Base.metadata.create_all(engine)        
+    server.announce()    
+    app.run(debug=config.debug, host="0.0.0.0", port=config.port)

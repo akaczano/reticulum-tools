@@ -1,0 +1,46 @@
+.message-tab {
+    font-size: 18px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 4px;
+    padding-bottom: 3px;
+    background-color: #a2a7b0;
+    border-left: 1px solid gray;
+}
+
+.message-tab.selected {
+    border-bottom: 3px solid #5be3cc;
+}
+
+.message-tab.unselected:hover {
+    cursor: pointer;
+    color: #4c586e;
+}
+
+.message-body {
+    min-height: 40vh;
+    max-height: 55vh;
+    overflow-y: scroll;
+}
+
+.message-entry {
+    padding: 10px;    
+    background-color: lightgray;
+    width: fit-content;
+    border: 2px solid gray;
+    border-radius: 10px;
+}
+
+.message-entry.outgoing {
+    float: right;    
+}
+
+.message-time {
+    font-size: 10px;    
+}
+
+.send-error {
+    font-size: 12px;
+    color: red;
+    margin-left: 3px;
+}
